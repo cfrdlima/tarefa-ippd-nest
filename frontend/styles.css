@@ -1,0 +1,223 @@
+:root {
+  --fundo: #f3f4f6;
+  --cartao: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borda: #d1d5db;
+  --principal: #2563eb;
+  --principal-escuro: #1d4ed8;
+  --secundario: #64748b;
+  --perigo: #dc2626;
+  --sucesso-fundo: #dcfce7;
+  --sucesso-texto: #166534;
+  --erro-fundo: #fee2e2;
+  --erro-texto: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 16px;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--cartao);
+  border-radius: 10px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+section {
+  margin-top: 30px;
+}
+
+/* ABAS */
+
+.abas {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas button {
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.abas button[aria-selected='true'] {
+  border-bottom-color: var(--principal);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* FORMULÁRIOS */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input[type='text'],
+input[type='number'] {
+  padding: 10px;
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  font: inherit;
+}
+
+.btn-principal,
+.btn-secundario,
+.btn-perigo {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-principal {
+  flex: 1;
+  background: var(--principal);
+}
+
+.btn-principal:hover {
+  background: var(--principal-escuro);
+}
+
+.btn-secundario {
+  background: var(--secundario);
+}
+
+.btn-perigo {
+  background: var(--perigo);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* LISTAS */
+
+.cabecalho-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lista {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.item-texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-titulo {
+  font-weight: 600;
+}
+
+.item-detalhe {
+  color: var(--texto-suave);
+  font-size: 0.9em;
+}
+
+.item.feito .item-titulo {
+  text-decoration: line-through;
+  color: var(--texto-suave);
+}
+
+.item-botoes {
+  display: flex;
+  gap: 6px;
+}
+
+.item-botoes button {
+  padding: 6px 10px;
+}
+
+.vazio {
+  color: var(--texto-suave);
+}
+
+/* MENSAGENS */
+
+.mensagem {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: var(--sucesso-fundo);
+  color: var(--sucesso-texto);
+}
+
+.mensagem.erro {
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
+}
+
+@media (max-width: 560px) {
+  .container {
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  .item {
+    flex-wrap: wrap;
+  }
+
+  .item-botoes {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
