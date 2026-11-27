@@ -1,6 +1,13 @@
-# API de Tasks e Books (NestJS)
+# Tasks e Books: API NestJS e front-end
 
-API REST com dois módulos, `tasks` e `books`. Os dados ficam em arquivos JSON e continuam disponíveis depois que o servidor reinicia.
+API REST com dois módulos, `tasks` e `books`, e um front-end em HTML, CSS e JavaScript que usa essa API. Os dados ficam em arquivos JSON e continuam disponíveis depois que o servidor reinicia.
+
+```
+frontend/   página em HTML + CSS + JavaScript (fetch, async/await, DOM)
+src/        API NestJS (controllers, services e persistência em JSON)
+test/       testes e2e da API
+scripts/    prova de persistência com reinício real do servidor
+```
 
 ## Como rodar
 
@@ -15,6 +22,33 @@ npm run start:prod   # http://localhost:3000
 Use `npm ci`: no npm 10, `npm install` sem o `package-lock.json` falha com `Cannot read properties of null (reading 'edgesOut')`.
 
 Variáveis de ambiente opcionais: `PORT` (padrão `3000`) e `DATA_DIR` (padrão `./data`).
+
+## Front-end
+
+Com a API rodando, abra `frontend/index.html` no navegador. Também funciona servido por um servidor estático, como a extensão Live Server do VS Code ou:
+
+```bash
+python3 -m http.server 5500 -d frontend   # http://localhost:5500
+```
+
+A página tem uma aba para cada módulo, e cada ação da tela chama um endpoint:
+
+| Ação na tela | Tarefas | Livros |
+|---|---|---|
+| Abrir a página ou clicar em "Atualizar lista" | `GET /tasks` | `GET /books` |
+| Cadastrar pelo formulário | `POST /tasks` | `POST /books` |
+| Clicar em "Editar" (carrega o registro no formulário) | `GET /tasks/:id` | `GET /books/:id` |
+| Salvar a edição (substitui o registro inteiro) | `PUT /tasks/:id` | `PUT /books/:id` |
+| Marcar a caixa "Concluída" ou "Lido" | `PATCH /tasks/:id` | `PATCH /books/:id` |
+| Clicar em "Excluir" | `DELETE /tasks/:id` | `DELETE /books/:id` |
+
+Arquivos:
+
+- `api.js`: endereço da API (`API_URL`), função `requisicao()` com `fetch`, e mensagens de sucesso e erro
+- `tarefas.js` e `livros.js`: formulário, lista e ações de cada módulo
+- `app.js`: troca de abas e carga inicial das listas
+
+Como a página roda em outra origem (outra porta, ou `file://`), a API habilita CORS em `src/main.ts` com `app.enableCors()`. Os textos vindos da API entram na página por `textContent`, então HTML digitado num título aparece como texto e não é executado.
 
 ## Rotas
 
